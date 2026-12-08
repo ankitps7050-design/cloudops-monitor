@@ -35,7 +35,7 @@ pipeline {
 
         stage('Health Check') {
             steps {
-                sh 'curl -f --retry 10 --retry-connrefused --retry-delay 3 http://127.0.0.1:8000/health/'
+                sh 'curl -f --retry 10 --retry-all-errors --retry-delay 3 http://127.0.0.1:8000/health/'
             }
         }
     }
