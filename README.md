@@ -63,6 +63,10 @@ Health Check: http://127.0.0.1:8000/health/
 
     python manage.py test
 
+## CI/CD Automation
+
+Jenkins is configured to automatically detect changes in the GitHub repository using Poll SCM and execute the CI/CD pipeline.
+
 ## Project Status
 
 Under active development.
