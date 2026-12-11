@@ -1,0 +1,25 @@
+---
+- name: CloudOps Monitor Health Check
+  hosts: aws
+
+  tasks:
+    - name: Check hostname
+      command: hostname
+      changed_when: false
+
+    - name: Check disk space
+      command: df -h
+      changed_when: false
+
+    - name: Check memory usage
+      command: free -m
+      changed_when: false
+
+    - name: Check Docker containers
+      command: docker ps
+      changed_when: false
+
+    - name: Check application health
+      uri:
+        url: http://127.0.0.1:8000/health/
+        status_code: 200

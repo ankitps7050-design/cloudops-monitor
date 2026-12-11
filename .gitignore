@@ -22,3 +22,7 @@ venv/
 
 # Database backups
 backups/
+
+Jenkinsfile.backup
+ansible/inventory.ini
+cloudops-image.tar

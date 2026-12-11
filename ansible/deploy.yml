@@ -1,0 +1,22 @@
+---
+- name: Deploy CloudOps Monitor on AWS
+  hosts: aws
+
+  tasks:
+    - name: Deploy Docker application
+      command: docker compose up -d --no-build
+      args:
+        chdir: /home/ubuntu/cloudops-monitor
+
+    - name: Verify application health
+      uri:
+        url: http://127.0.0.1:8000/health/
+        status_code: 200
+      register: health
+      retries: 10
+      delay: 3
+      until: health.status == 200
+
+    - name: Display deployment status
+      debug:
+        msg: "CloudOps Monitor deployed successfully!"

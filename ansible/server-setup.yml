@@ -1,0 +1,35 @@
+---
+- name: Configure CloudOps AWS Server
+  hosts: aws
+  become: yes
+
+  tasks:
+    - name: Install required packages
+      apt:
+        name:
+          - git
+          - curl
+          - unzip
+        state: present
+
+    - name: Ensure Docker service is running
+      service:
+        name: docker
+        state: started
+        enabled: yes
+
+    - name: Create application log directory
+      file:
+        path: /var/log/cloudops-monitor
+        state: directory
+        owner: ubuntu
+        group: ubuntu
+        mode: '0755'
+
+    - name: Create server information file
+      copy:
+        content: "Server managed by Ansible\n"
+        dest: /home/ubuntu/server-info.txt
+        owner: ubuntu
+        group: ubuntu
+        mode: '0644'
